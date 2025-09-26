@@ -1,7 +1,7 @@
 {
   "name": "dream-cli",
   "version": "1.0.0",
-  "description": "Private internal CLI tool for converting Next.js apps to desktop applications",
+  "description": "Private internal CLI tool for converting Next.js apps and bundling DreamFast applications to desktop applications (simplified version without automated updates)",
   "main": "dist/index.js",
   "bin": {
     "dream-cli": "./dist/cli.js"
@@ -20,6 +20,10 @@
     "desktop",
     "cli",
     "converter",
+    "dreamfast",
+    "fastapi",
+    "react",
+    "bundling",
     "internal",
     "private"
   ],
@@ -34,19 +38,13 @@
     "execa": "^5.1.1",
     "portfinder": "^1.0.32",
     "tree-kill": "^1.2.2",
-    "semver": "^7.5.4",
-    "express": "^4.18.2",
-    "cors": "^2.8.5",
-    "uuid": "^9.0.1"
+    "semver": "^7.5.4"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
     "@types/fs-extra": "^11.0.4",
     "@types/inquirer": "^8.2.10",
     "@types/semver": "^7.5.6",
-    "@types/express": "^4.17.21",
-    "@types/cors": "^2.8.17",
-    "@types/uuid": "^9.0.7",
     "typescript": "^5.3.2",
     "jest": "^29.7.0",
     "@types/jest": "^29.5.8",

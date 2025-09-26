@@ -5,8 +5,6 @@ import os from 'os';
 export interface Config {
   defaultAppName?: string;
   defaultPlatform?: string;
-  defaultReleasesDir?: string;
-  defaultServerPort?: number;
 }
 
 const CONFIG_DIR = path.join(os.homedir(), '.dream-cli');
@@ -22,18 +20,13 @@ export async function getConfig(): Promise<Config> {
     
     // Set defaults
     return {
-      defaultReleasesDir: './releases',
-      defaultServerPort: 3001,
       ...configData
     };
   } catch (error) {
     console.warn('Failed to read config file:', error);
   }
   
-  return {
-    defaultReleasesDir: './releases',
-    defaultServerPort: 3001
-  };
+  return {};
 }
 
 export async function saveConfig(config: Partial<Config>): Promise<void> {

@@ -3,7 +3,6 @@ export interface ConvertOptions {
     name?: string;
     version?: string;
     git?: boolean;
-    githubAction?: boolean;
 }
 export declare function convertCommand(options: ConvertOptions): Promise<void>;
 //# sourceMappingURL=convert.d.ts.map

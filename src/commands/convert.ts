@@ -6,7 +6,6 @@ import execa from 'execa';
 import inquirer from 'inquirer';
 import { validateNextJsProject } from '../utils/validate';
 import { generateElectronFiles } from '../generators/electron';
-import { generateGitHubAction } from '../generators/github-action';
 import { setupGitIntegration } from '../utils/git';
 import { PortManager } from '../utils/port-manager';
 
@@ -15,7 +14,6 @@ export interface ConvertOptions {
   name?: string;
   version?: string;
   git?: boolean;
-  githubAction?: boolean;
 }
 
 export async function convertCommand(options: ConvertOptions): Promise<void> {
@@ -67,11 +65,6 @@ export async function convertCommand(options: ConvertOptions): Promise<void> {
     const portManager = new PortManager(projectPath);
     await portManager.setup();
 
-    // Generate GitHub Action if requested
-    if (options.githubAction !== false) {
-      spinner.text = 'Generating GitHub Action...';
-      await generateGitHubAction(projectPath, appName!);
-    }
 
     // Setup git integration if requested
     if (options.git !== false) {
@@ -82,18 +75,15 @@ export async function convertCommand(options: ConvertOptions): Promise<void> {
     spinner.succeed(chalk.green('Successfully converted Next.js app to desktop app!'));
 
     console.log(chalk.blue('\n📦 What was created:'));
-    console.log(chalk.gray('  • Electron wrapper with auto-updater'));
+    console.log(chalk.gray('  • Electron wrapper'));
     console.log(chalk.gray('  • Port management and process cleanup'));
-    console.log(chalk.gray('  • GitHub Action for automated builds'));
-    console.log(chalk.gray('  • Update server configuration'));
 
     console.log(chalk.blue('\n🚀 Next steps:'));
-    console.log(chalk.gray('  1. Commit the generated files:'));
-    console.log(chalk.yellow('     git add . && git commit -m "Add desktop app support"'));
-    console.log(chalk.gray('  2. Push to GitHub and create a release tag:'));
-    console.log(chalk.yellow('     git tag v1.0.0 && git push origin v1.0.0'));
-    console.log(chalk.gray('  3. The GitHub Action will automatically build your desktop app!'));
-    console.log(chalk.gray('  4. Users can download and install your app, and it will auto-update'));
+    console.log(chalk.gray('  1. Test the desktop app locally:'));
+    console.log(chalk.yellow('     npm run electron:dev'));
+    console.log(chalk.gray('  2. Build for distribution:'));
+    console.log(chalk.yellow('     npm run electron:build'));
+    console.log(chalk.gray('  3. Distribute the built app manually to users'));
 
     console.log(chalk.blue('\n💡 To test locally:'));
     console.log(chalk.yellow('     npm run electron:dev'));

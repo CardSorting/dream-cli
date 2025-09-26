@@ -20,18 +20,13 @@ async function getConfig() {
         }
         // Set defaults
         return {
-            defaultReleasesDir: './releases',
-            defaultServerPort: 3001,
             ...configData
         };
     }
     catch (error) {
         console.warn('Failed to read config file:', error);
     }
-    return {
-        defaultReleasesDir: './releases',
-        defaultServerPort: 3001
-    };
+    return {};
 }
 async function saveConfig(config) {
     try {

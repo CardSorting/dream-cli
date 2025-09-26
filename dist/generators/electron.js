@@ -23,7 +23,6 @@ async function generateElectronFiles(projectPath, config) {
 }
 function generateMainJs(config) {
     return `const { app, BrowserWindow, ipcMain, shell } = require('electron');
-const { autoUpdater } = require('electron-updater');
 const path = require('path');
 const { spawn, exec } = require('child_process');
 const kill = require('tree-kill');
@@ -33,27 +32,7 @@ let mainWindow;
 let nextProcess;
 let nextPort = ${config.nextJsPort};
 
-// DreamBees update server configuration
-const DREAMBEES_API = 'https://dreambees.com/api';
 const APP_NAME = '${config.appName}';
-
-// Configure auto-updater
-autoUpdater.setFeedURL({
-  provider: 'generic',
-  url: \`\${DREAMBEES_API}/check-update/\${APP_NAME}\`
-});
-
-autoUpdater.checkForUpdatesAndNotify();
-
-// Handle update events
-autoUpdater.on('update-available', () => {
-  console.log('Update available');
-});
-
-autoUpdater.on('update-downloaded', () => {
-  console.log('Update downloaded');
-  autoUpdater.quitAndInstall();
-});
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -157,19 +136,6 @@ ipcMain.handle('get-app-version', () => {
   return app.getVersion();
 });
 
-ipcMain.handle('check-for-updates', async () => {
-  try {
-    const result = await autoUpdater.checkForUpdates();
-    return result;
-  } catch (error) {
-    console.error('Update check failed:', error);
-    return null;
-  }
-});
-
-ipcMain.handle('quit-and-install', () => {
-  autoUpdater.quitAndInstall();
-});
 `;
 }
 function generatePreloadJs() {
@@ -177,8 +143,6 @@ function generatePreloadJs() {
 
 contextBridge.exposeInMainWorld('electronAPI', {
   getAppVersion: () => ipcRenderer.invoke('get-app-version'),
-  checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),
-  quitAndInstall: () => ipcRenderer.invoke('quit-and-install'),
   platform: process.platform,
   arch: process.arch
 });
@@ -199,7 +163,6 @@ function generateElectronPackageJson(config) {
         },
         dependencies: {
             'electron': '^27.0.0',
-            'electron-updater': '^6.1.4',
             'tree-kill': '^1.2.2',
             'portfinder': '^1.0.32'
         },
@@ -248,10 +211,6 @@ function generateElectronBuilderConfig(config) {
             oneClick: false,
             allowToChangeInstallationDirectory: true
         },
-        publish: {
-            provider: 'generic',
-            url: 'https://your-update-server.com/apps/'
-        }
     }, null, 2);
 }
 async function updateMainPackageJson(projectPath, config) {
@@ -271,7 +230,6 @@ async function updateMainPackageJson(projectPath, config) {
         ...packageJson.devDependencies,
         'electron': '^27.0.0',
         'electron-builder': '^24.6.4',
-        'electron-updater': '^6.1.4',
         'tree-kill': '^1.2.2',
         'portfinder': '^1.0.32'
     };
